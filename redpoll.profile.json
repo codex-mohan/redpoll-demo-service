@@ -1,0 +1,16 @@
+{
+  "name": "shipment tracker reader",
+  "operation": "/shipments/{id}",
+  "checks": [
+    {
+      "name": "lifecycle field",
+      "fields": ["state"],
+      "equals": "in_transit"
+    },
+    {
+      "name": "compatibility field",
+      "fields": ["status", "state"],
+      "equals": "in_transit"
+    }
+  ]
+}
